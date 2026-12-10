@@ -40,8 +40,7 @@ export default function ProfileDropdown({ user, onLogout, themeChange, dark }) {
     <div className="relative inline-block text-left" ref={dropdownRef}>
       <button
         onClick={() => setIsOpen((prev) => !prev)}
-        className="flex items-center gap-2 p-1 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-emerald-500/40 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"
-        aria-label="User menu"
+        className={`flex items-center gap-2 p-1 rounded-full border border-white/10 bg-white/5 hover:bg-white/10 hover:border-emerald-500/40 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-emerald-500/50"aria-label="User menu`}
       >
         {profilePic ? (
           <img
@@ -57,9 +56,11 @@ export default function ProfileDropdown({ user, onLogout, themeChange, dark }) {
       </button>
 
       {isOpen && (
-        <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-slate-900 border border-white/10 shadow-2xl backdrop-blur-xl z-50 py-2 divide-y divide-white/5 text-slate-200 animate-in fade-in zoom-in-95 duration-150">
+        <div
+          className={`absolute right-0 mt-2 w-56 rounded-2xl ${dark ? "bg-slate-900 text-slate-300" : "bg-slate-300 text-slate-900"} border border-white/10 shadow-2xl backdrop-blur-xl z-50 py-2 divide-y divide-white/5 animate-in fade-in zoom-in-95 duration-150`}
+        >
           <div className="px-4 py-2.5">
-            <p className="text-sm text-center font-semibold text-white truncate">
+            <p className="text-lg text-center hover:font-bold font-semibold  truncate">
               {displayName}
             </p>
             {/* {email && (
@@ -70,7 +71,7 @@ export default function ProfileDropdown({ user, onLogout, themeChange, dark }) {
           <div className="py-1">
             <button
               onClick={themeChange}
-              className="w-full flex items-center gap-3 px-2 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors text-left"
+              className="w-full hover:font-bold flex items-center gap-3 px-2 py-2 text-sm transition-colors text-left"
             >
               {dark ? (
                 <svg
@@ -108,7 +109,7 @@ export default function ProfileDropdown({ user, onLogout, themeChange, dark }) {
           <div className="py-1">
             <button
               onClick={handleProfileClick}
-              className="w-full flex items-center gap-3 px-4 py-2 text-sm text-slate-300 hover:text-white hover:bg-white/10 transition-colors text-left"
+              className="w-full hover:font-bold flex items-center gap-3 px-4 py-2 text-sm  transition-colors text-left"
             >
               {user?.profile.profilePic ? (
                 <img
@@ -125,7 +126,7 @@ export default function ProfileDropdown({ user, onLogout, themeChange, dark }) {
           <div className="py-1">
             <button
               onClick={handleLogoutClick}
-              className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-400 hover:text-red-300 hover:bg-red-500/10 transition-colors text-left"
+              className="w-full flex items-center gap-3 px-4 py-2 text-sm text-red-600 hover:text-red-800 hover:font-bold transition-colors text-left"
             >
               <LogoutIcon fontSize="small" />
               Logout

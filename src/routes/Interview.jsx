@@ -82,7 +82,7 @@ const Interview = () => {
     );
   }
 
-  console.log(reviewResult);
+  // console.log(reviewResult);
 
   return (
     <div className="mainbg mt-10 bg-no-repeat bg-left min-h-screen">

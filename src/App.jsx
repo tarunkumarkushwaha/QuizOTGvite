@@ -204,6 +204,7 @@ useEffect(() => {
       <Context.Provider
         value={{
           user,
+          setuser,
           accessToken,
           authFetch,
           setAccessToken,

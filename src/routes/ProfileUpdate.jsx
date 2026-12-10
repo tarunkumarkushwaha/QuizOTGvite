@@ -3,7 +3,7 @@ import { Context } from "../MyContext";
 import { toast } from "react-toastify";
 
 const ProfileUpdate = () => {
-  const { backendURL, accessToken } = useContext(Context);
+  const { backendURL, accessToken, setuser } = useContext(Context);
   const [preview, setPreview] = useState("");
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -110,6 +110,18 @@ const ProfileUpdate = () => {
           ...(data.user || {}),
 
           ...(data.profile || {}),
+        }));
+
+        setuser((prev) => ({
+          ...prev,
+          user: {
+            ...prev.user,
+            ...(data.user || {}),
+          },
+          profile: {
+            ...prev.profile,
+            ...(data.profile || {}),
+          },
         }));
       }
     } catch (err) {
@@ -272,11 +284,13 @@ const ProfileUpdate = () => {
                   }
                 }}
               />
-              {preview && <img
-                src={preview || formData.profilePic || "/default-profile.png"}
-                alt="Profile"
-                className="w-24 h-24 rounded-full object-cover"
-              />}
+              {preview && (
+                <img
+                  src={preview || formData.profilePic || "/default-profile.png"}
+                  alt="Profile"
+                  className="w-24 h-24 rounded-full object-cover"
+                />
+              )}
             </div>
 
             <button
